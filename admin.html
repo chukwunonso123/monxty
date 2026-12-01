@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MONXTY Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <section id="loginView" class="login-view">
+    <form id="loginForm" class="login-card">
+      <a class="admin-brand" href="index.html">MONXTY <b>ENTERPRISES</b></a>
+      <h1>Store administration</h1>
+      <p>This static demo uses browser storage. It is not secure for production.</p>
+      <label>Admin password<input id="adminPassword" type="password" required></label>
+      <button type="submit">SIGN IN</button>
+      <small>Initial demo password: <b>Monxty2026</b></small>
+    </form>
+  </section>
+  <div id="adminShell" class="admin-shell" hidden>
+    <aside class="sidebar">
+      <a class="admin-brand" href="index.html">MONXTY <b>ENTERPRISES</b></a>
+      <nav>
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="products">Products</button>
+        <button class="nav-item" data-view="orders">Orders</button>
+        <button class="nav-item" data-view="categories">Categories</button>
+      </nav>
+      <button id="logoutBtn" class="logout">Log out</button>
+    </aside>
+    <main>
+      <header class="admin-topbar"><div><small>MONXTY STORE</small><h1 id="viewTitle">Overview</h1></div><a href="index.html" target="_blank">View store</a></header>
+      <section id="overviewView" class="admin-view">
+        <div class="stat-grid" id="stats"></div>
+        <div class="panel"><div class="panel-head"><h2>Recent orders</h2></div><div id="recentOrders"></div></div>
+      </section>
+      <section id="productsView" class="admin-view" hidden>
+        <div class="toolbar"><input id="productSearch" type="search" placeholder="Search products"><button id="addProductBtn">ADD PRODUCT</button></div>
+        <div class="panel"><div id="productTable"></div></div>
+      </section>
+      <section id="ordersView" class="admin-view" hidden>
+        <div class="toolbar"><input id="orderSearch" type="search" placeholder="Search orders"><select id="orderStatusFilter"><option value="All">All statuses</option><option>Pending</option><option>Confirmed</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></div>
+        <div class="panel"><div id="orderTable"></div></div>
+      </section>
+      <section id="categoriesView" class="admin-view" hidden>
+        <div class="toolbar"><input id="categoryName" placeholder="Category name"><button id="addCategoryBtn">ADD CATEGORY</button></div>
+        <div class="panel"><div id="categoryTable"></div></div>
+      </section>
+    </main>
+  </div>
+  <div id="productModal" class="admin-modal" hidden><form id="productForm" class="modal-card">
+    <div class="modal-title"><h2 id="productFormTitle">Add product</h2><button type="button" class="modal-close" data-close>×</button></div>
+    <input type="hidden" id="productId">
+    <div class="form-grid"><label>Product name<input id="productName" required></label><label>Category<select id="productCategory" required></select></label></div>
+    <label>Description<textarea id="productDescription"></textarea></label>
+    <div class="form-grid"><label>Selling price (₦)<input id="productPrice" type="number" min="0"></label><label>Previous price (₦)<input id="productPreviousPrice" type="number" min="0"></label></div>
+    <div class="form-grid"><label>SKU<input id="productSku"></label><label>Stock quantity<input id="productStock" type="number" min="0" value="0"></label></div>
+    <label>Image URL or relative path<input id="productImage" placeholder="images/product.jpg"></label>
+    <div class="check-grid"><label><input id="productPublished" type="checkbox" checked> Published</label><label><input id="productFeatured" type="checkbox"> Featured</label><label><input id="productBestSeller" type="checkbox"> Best seller</label><label><input id="productNewArrival" type="checkbox"> New arrival</label><label><input id="productSoldOut" type="checkbox"> Sold out</label></div>
+    <div class="modal-actions"><button type="button" class="secondary" data-close>CANCEL</button><button type="submit">SAVE PRODUCT</button></div>
+  </form></div>
+  <div id="orderModal" class="admin-modal" hidden><div class="modal-card"><div class="modal-title"><h2>Order details</h2><button type="button" class="modal-close" data-close-order>×</button></div><div id="orderDetails"></div></div></div>
+  <div id="adminToast" class="admin-toast" role="status"></div>
+  <script src="js/products.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
